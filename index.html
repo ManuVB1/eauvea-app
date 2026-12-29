@@ -263,6 +263,33 @@ details.acc .body p+p{margin-top:8px}
 .vs .bad b{color:#7a3f17}.vs .good b{color:#1f5a40}
 .vs span{font-size:12.5px;color:var(--muted)}
 .todo-home{margin-top:16px}
+/* Enquêtes */
+.eqbar{display:flex;gap:5px;margin:16px 0 0}
+.eqbar i{flex:1;height:5px;border-radius:5px;background:#d5e0e6}
+.eqbar i.ici{background:var(--sky)}.eqbar i.ok{background:var(--ok)}.eqbar i.vu{background:var(--blue)}
+.eq{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.eq figure{margin:0;position:relative;background:var(--deep)}
+.eq figure img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover}
+.eq figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;color:#fff;font-size:13.5px;line-height:1.35;background:linear-gradient(transparent,rgba(12,30,44,.82))}
+.eq .bd{padding:18px}
+.eq .bd>p{margin-top:8px}
+.eq .ask{font-weight:700;color:var(--ink);margin:16px 0 0}
+.eqc{display:grid;gap:9px;margin-top:10px}
+.eqc button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;text-align:left;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:15.5px;color:var(--ink);cursor:pointer}
+.eqc button:not(:disabled):active{background:var(--mist)}
+.eqc button:disabled{cursor:default;color:var(--muted)}
+.eqc button.juste{border-color:var(--ok);background:var(--okbg);color:#1f5a40}
+.eqc button.faux{border-color:#e3b595;background:var(--warnbg);color:#7a3f17}
+.eqc em{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap}
+.eqr{animation:eqin .35s ease both}
+.eqr h2:focus{outline:none}
+.eqr dl{margin:14px 0 0;display:grid;gap:12px}
+.eqr dt{font-size:12px;font-weight:700;color:var(--blue)}
+.eqr dd{margin:2px 0 0;font-size:15px}
+.eqr .btn{margin-top:10px}
+@keyframes eqin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.eqr{animation:none}}
+.tile .mini-ph{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
 </style>
 </head>
 <body>
@@ -351,7 +378,7 @@ details.acc .body p+p{margin-top:8px}
     </div>
   </div>
 
-  <a class="tile wide" href="#cas" style="margin-top:12px"><div class="ic"><svg><use href="#i-case"/></svg></div><div class="txt"><b>Nos cas réels</b><span>Localiser plutôt que casser&nbsp;: ce que ça change.</span></div><svg class="chev"><use href="#i-chev"/></svg></a>
+  <a class="tile wide" href="#cas" style="margin-top:12px"><img class="mini-ph" src="img/evier-mini.jpg" width="64" height="64" alt=""><div class="txt"><b>Menez l'enquête</b><span>De vrais chantiers&nbsp;: devinez d'où vient l'eau.</span></div><svg class="chev"><use href="#i-chev"/></svg></a>
 
   <div class="section">
     <div class="eyebrow">Notre méthode</div>
@@ -740,41 +767,12 @@ details.acc .body p+p{margin-top:8px}
 </section>
 
 <!-- ============ CAS RÉELS ============ -->
-<section class="screen" data-screen="cas" data-title="Nos cas réels">
-  <div class="eyebrow">Sur le terrain</div>
-  <h1>Localiser coûte moins cher que casser.</h1>
-  <p class="lead">Deux exemples de ce que change une localisation précise.</p>
-
-  <article class="case">
-    <div class="vis"><span class="k">Cas 1 · Salle de bain</span><svg><use href="#i-shower"/></svg></div>
-    <div class="bd">
-      <h2>La tache sous la douche</h2>
-      <p style="margin-top:8px">Une auréole apparaît au plafond du dessous. Réflexe classique&nbsp;: tout démolir pour trouver la fuite. Avec la fluorescéine et la caméra endoscopique, on a trouvé le joint fautif sans casser le carrelage.</p>
-      <div class="vs">
-        <div class="bad"><b>2&nbsp;000 – 5&nbsp;000&nbsp;€</b><span>dépose et réfection du bac</span></div>
-        <div class="good"><b>&lt;&nbsp;500&nbsp;€</b><span>localisation et reprise ciblée</span></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="vis"><span class="k">Cas 2 · Relocation</span><svg><use href="#i-key"/></svg></div>
-    <div class="bd">
-      <h2>7 défauts, un seul visible</h2>
-      <p style="margin-top:8px">Un logement entre deux locataires semblait propre. Notre contrôle a révélé sept défauts cachés&nbsp;: joints, évacuations, humidité derrière les meubles… Réglés avant l'arrivée du locataire, ils ne deviennent pas des sinistres.</p>
-      <div class="vs">
-        <div class="bad"><b>Plusieurs milliers&nbsp;€</b><span>réfection après sinistre</span></div>
-        <div class="good"><b>&lt;&nbsp;300&nbsp;€</b><span>contrôle avant relocation</span></div>
-      </div>
-    </div>
-  </article>
-
-  <div class="cta">
-    <svg class="arcs" style="color:#9ec1dd"><use href="#i-arcs"/></svg>
-    <h2>Une visite plutôt qu'un chantier.</h2>
-    <p>Rapport daté et photographié, à transmettre à votre assureur.</p>
-    <a class="btn light" href="#intervention">Demander un devis gratuit</a>
-  </div>
+<section class="screen" data-screen="cas" data-title="Menez l'enquête">
+  <div class="eyebrow">De vrais chantiers</div>
+  <h1 id="eqH">D'où vient l'eau&nbsp;?</h1>
+  <p class="lead" id="eqL">Sept situations rencontrées sur le terrain. À vous de deviner avant de voir la preuve.</p>
+  <div class="eqbar" id="eqBar" aria-hidden="true"></div>
+  <div id="eq"></div>
 </section>
 
 <!-- ============ INTERVENTION ============ -->
@@ -1156,7 +1154,91 @@ function envoyer(ch,ph,via,res){
   if(ph.length){const d=new DataTransfer();ph.forEach(p=>d.items.add(p.file));const i=document.createElement('input');i.type='file';i.multiple=true;i.name='photos[]';i.files=d.files;f.append(i)}
   enCours=Date.now();toast('Envoi en cours…');document.body.append(f);f.submit();
 }
-const ORI={accueil:'accueil',urgence:'fuite urgente',compteur:'test du compteur',facture:'facture d\'eau',degat:'dégât des eaux',humidite:'test humidité',vmc:'VMC',checklist:'visite logement',carnet:'carnet',cas:'cas réels',prevenir:'prévenir un voisin',pro:'espace pro'};
+/* ---------- Enquêtes (chantiers réels, anonymisés) ---------- */
+const EQ=[
+ {t:'La cave qui se remplit',lieu:'Immeuble locatif, Loiret',im:'cave',al:'Cave en terre inondée, l’eau est colorée en vert et en orange',ca:'La cave, pendant nos tests au colorant',
+  s:'Des eaux usées arrivent dans la cave d’un immeuble. Plusieurs logements au-dessus, et les recherches précédentes n’ont rien donné.',
+  q:'D’où viennent-elles ?',c:['D’une douche','D’un évier de cuisine','Des toilettes'],b:1,
+  r:'Un évier de cuisine.',im2:'evier',al2:'Évier de cuisine rempli d’eau colorée en vert vif',ca2:'Le colorant versé dans l’évier est ressorti dans la cave',
+  h:'On a testé les logements accessibles un par un, appareil par appareil, avec du colorant. Une seule évacuation ressortait dans la cave.',
+  g:'Ouvrir des murs et des sols dans plusieurs logements.'},
+ {t:'Le plafond du sous-sol qui goutte',lieu:'Maison, métropole d’Orléans',im:'potence',al:'Tuyaux et robinets en laiton entartrés au plafond d’un sous-sol',ca:'Au plafond du sous-sol, de vieux robinets entartrés',
+  s:'De l’eau tombe du plafond du sous-sol. Les vieux robinets entartrés font de bons coupables.',
+  q:'Qui est le vrai responsable ?',c:['Les robinets du plafond','Le joint de la douche','Une évacuation bouchée'],b:2,
+  r:'Une évacuation bouchée.',im2:'bac',al2:'Bac à douche rempli d’eau colorée en rouge',ca2:'L’eau rouge remonte par le bac à douche au lieu de s’évacuer',
+  h:'On a coloré l’eau des appareils en rouge. Elle est remontée dans la douche et on l’a retrouvée au plafond du sous-sol, sur le réseau d’évacuation.',
+  g:'Changer des robinets qui n’y étaient pour rien.'},
+ {t:'La fuite sous l’allée',lieu:'Maison individuelle',im:'regard',al:'Regard de compteur ouvert et sonde acoustique sur son dévidoir rouge',ca:'La sonde acoustique part du regard du compteur',
+  s:'De l’eau se perd quelque part sur le tuyau enterré. Il passe sous l’allée en enrobé, entre le compteur et la maison.',
+  q:'Combien d’ouvertures dans l’allée pour atteindre la fuite ?',c:['Une seule','Trois ou quatre','Toute la longueur'],b:0,
+  r:'Une seule.',im2:'marque',al2:'Marquage orange au sol sur l’enrobé avec la profondeur 1,30',ca2:'Un seul point marqué au sol, avec la profondeur : 1,30 m',
+  h:'Une sonde glissée dans le tuyau écoute la fuite de l’intérieur. Elle donne sa position et sa profondeur.',
+  g:'Une tranchée sur toute l’allée. On a creusé à la marque, la fuite était là.'},
+ {t:'L’eau au pied de la porte-fenêtre',lieu:'Appartement en étage élevé',im:'thermique',al:'Image thermique : une zone bleue froide au bas d’une porte-fenêtre',ca:'En bleu, la zone froide vue par la caméra thermique',
+  s:'Le bas du mur et le sol sont humides au pied d’une porte-fenêtre. La caméra thermique montre une zone froide.',
+  q:'Par où l’eau entre-t-elle ?',c:['Un tuyau dans le mur','La condensation','La porte-fenêtre elle-même'],b:2,
+  r:'La porte-fenêtre elle-même.',im2:'fluo',al2:'Sous lampe UV, une coulure fluorescente apparaît à l’intérieur au pied du mur',ca2:'Arrosé dehors, le colorant ressort à l’intérieur',
+  h:'On a arrosé la menuiserie côté extérieur avec un colorant fluorescent. Il est ressorti dedans : les joints du vitrage et le côté de la fenêtre laissent passer l’eau.',
+  g:'Ouvrir le mur pour chercher un tuyau.'},
+ {t:'Le plafond taché sous la douche',lieu:'Salle de bain',ic:'i-shower',
+  s:'Une auréole au plafond, juste sous un bac à douche. Depuis la salle de bain, impossible de dire d’où ça vient.',
+  q:'Qu’est-ce qui fuit ?',c:['La bonde','Le mitigeur','Le carrelage'],b:0,
+  r:'La bonde.',im2:'bonde',al2:'Écran d’une caméra endoscopique : des gouttes vertes tombent de la bonde',ca2:'Vu sous le bac : la goutte colorée tombe de la bonde',
+  h:'Une petite caméra glissée sous le bac, un peu de colorant dans la douche, et on regarde d’où tombe la goutte.',
+  g:'Déposer tout le bac : 2 000 à 5 000 € de travaux, contre moins de 500 € pour localiser.'},
+ {t:'La cave mouillée quand il pleut',lieu:'Local commercial',im:'descente',al:'Tuyau de descente d’eaux pluviales qui traverse une cave ancienne',ca:'La cave du local',
+  s:'Chaque grosse pluie ramène de l’eau dans la cave. Entre-temps, plus rien à voir.',
+  q:'Par où passe la pluie ?',c:['Le soupirail','La descente de pluie du toit-terrasse','Le mur enterré'],b:1,
+  r:'La descente de pluie du toit-terrasse.',im2:'terrasse',al2:'Colorant vert vif versé sur un toit-terrasse au pied d’une descente',ca2:'Le colorant versé sur le toit-terrasse a été retrouvé dans la cave',
+  h:'Pas besoin d’attendre l’orage : on a versé le colorant sur le toit-terrasse, puis la caméra a montré le joint qui fuit, dans l’épaisseur de la dalle.',
+  g:'Refaire l’étanchéité d’un mur qui n’était pas en cause.'},
+ {t:'Le logement « prêt à louer »',lieu:'Appartement entre deux locataires',ic:'i-key',
+  s:'Le logement est vide, prêt pour le prochain locataire. Un indice saute aux yeux : le parquet gondole.',
+  q:'Combien de points à traiter en tout ?',c:['Un','Quatre','Neuf'],b:2,
+  r:'Neuf.',im2:'uvsiphon',al2:'Sous lampe UV, des gouttes fluorescentes sous une évacuation',ca2:'Sous lampe UV, la fuite apparaît',
+  h:'Chaque pièce d’eau est testée au colorant et regardée sous lampe UV : évier, vasque, WC, douche, évacuations, ventilation.',
+  g:'Un dégât des eaux avec le nouveau locataire. Le contrôle coûte moins de 300 €.'}
+];
+let eqN=0,eqS=EQ.map(()=>null);
+const pic=(n,a,c)=>`<figure><img src="img/${n}.jpg" alt="${a}" onerror="this.parentNode.remove()"><figcaption>${c}</figcaption></figure>`;
+const eqTop=el=>setTimeout(()=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-84),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),30);
+function eqBarre(){$('#eqBar').innerHTML=EQ.map((_,i)=>`<i class="${eqS[i]===null?(i===eqN?'ici':''):eqS[i]===EQ[i].b?'ok':'vu'}"></i>`).join('')}
+function eqDraw(scroll){
+  eqBarre();const box=$('#eq');$('#eqL').hidden=eqN>0;
+  if(eqN>=EQ.length){
+    const n=eqS.filter((v,i)=>v===EQ[i].b).length;
+    $('#eqH').textContent=`${n} sur ${EQ.length}`;
+    box.innerHTML=`<p class="lead">${n>=6?'Belle enquête. Vous cherchez comme un pro.':n>=3?'Pas mal. L’eau aime brouiller les pistes.':'Rassurez-vous : l’eau ressort rarement là où elle fuit.'}</p>
+    <button class="btn outline block" id="eqShare" style="margin-top:14px">Défier un proche</button>
+    <article class="eq"><div class="bd"><h2>Et quand on ne trouve pas tout&nbsp;?</h2><p>Ça arrive. Dans un sous-sol de commerce, on a pu cibler la zone, sans certitude sur la cause. Le rapport le dit&nbsp;: ce qu'on a vérifié, ce qu'on a écarté, et où ouvrir pour aller plus loin.</p><p>Vous savez toujours où vous en êtes, au prix annoncé au départ.</p></div></article>
+    <div class="cta"><svg class="arcs" style="color:#9ec1dd"><use href="#i-arcs"/></svg><h2>Et chez vous, d'où vient l'eau&nbsp;?</h2><p>Décrivez ce que vous voyez, ajoutez une photo. On vous répond sous 24&nbsp;h, devis gratuit.</p><a class="btn light" href="#intervention">Décrire mon problème</a></div>
+    <button class="btn outline block" id="eqRe" style="margin-top:14px">Recommencer</button>`;
+    $('#eqRe').onclick=()=>{eqN=0;eqS=EQ.map(()=>null);eqDraw(1)};
+    $('#eqShare').onclick=()=>{const m={text:`J'ai trouvé ${n} fuites sur ${EQ.length} dans les enquêtes Eauvéa. Et toi ?`,url:'https://eauvea.fr/application-fuite-humidite/'};
+      if(navigator.share)navigator.share(m).catch(()=>{});else navigator.clipboard.writeText(m.text+' '+m.url).then(()=>toast('Message copié'),()=>toast('Copie impossible'))};
+    if(scroll)window.scrollTo(0,0);return}
+  $('#eqH').textContent="D'où vient l'eau ?";
+  const e=EQ[eqN];
+  box.innerHTML=`<article class="eq">${e.im?pic(e.im,e.al,e.ca):`<div class="case" style="margin:0;border-radius:0;box-shadow:none"><div class="vis"><svg><use href="#${e.ic}"/></svg></div></div>`}
+   <div class="bd"><div class="small">Enquête ${eqN+1} sur ${EQ.length} · ${e.lieu}</div><h2>${e.t}</h2><p>${e.s}</p><p class="ask">${e.q}</p>
+   <div class="eqc">${e.c.map((c,i)=>`<button data-i="${i}"><span>${c}</span></button>`).join('')}</div></div></article><div id="eqR" aria-live="polite"></div>`;
+  $$('.eqc button',box).forEach(b=>b.onclick=()=>{eqS[eqN]=+b.dataset.i;eqRep(1)});
+  if(eqS[eqN]!==null)eqRep();
+  if(scroll)eqTop($('#eqBar'));
+}
+function eqRep(scroll){
+  const e=EQ[eqN],v=eqS[eqN],last=eqN===EQ.length-1;eqBarre();
+  $$('#eq .eqc button').forEach((b,i)=>{b.disabled=true;if(i===e.b){b.className='juste';b.insertAdjacentHTML('beforeend','<em>C’est ça</em>')}else if(i===v){b.className='faux';b.insertAdjacentHTML('beforeend','<em>Votre réponse</em>')}});
+  $('#eqR').innerHTML=`<article class="eq eqr">${pic(e.im2,e.al2,e.ca2)}<div class="bd"><div class="small">${v===e.b?'Bien vu':'Raté, et vous n’êtes pas le seul'}</div><h2>${e.r}</h2>
+   <dl><div><dt>Comment on l'a trouvé</dt><dd>${e.h}</dd></div><div><dt>Ce que ça a évité</dt><dd>${e.g}</dd></div></dl>
+   <button class="btn primary block" id="eqNext" style="margin-top:18px">${last?'Voir mon score':'Enquête suivante'}</button>
+   <a class="btn outline block" id="eqMoi" href="#intervention">Ça ressemble à mon problème</a></div></article>`;
+  $('#eqNext').onclick=()=>{eqN++;eqDraw(1)};
+  $('#eqMoi').onclick=()=>{const d=$('#iDesc'),m=`Mon problème ressemble à l'enquête « ${e.t.replace(/’/g,"'")} ».\n`;if(!d.value.trim()||d.value.startsWith("Mon problème ressemble"))d.value=m;};
+  if(scroll)eqTop($('#eqR'));
+}
+eqDraw();
+const ORI={accueil:'accueil',urgence:'fuite urgente',compteur:'test du compteur',facture:'facture d\'eau',degat:'dégât des eaux',humidite:'test humidité',vmc:'VMC',checklist:'visite logement',carnet:'carnet',cas:'enquêtes',prevenir:'prévenir un voisin',pro:'espace pro'};
 $('#iForm').onsubmit=e=>{
   e.preventDefault();
   const via=(e.submitter&&e.submitter.dataset.via)||'site', o=vals('i'), types=$$('#iType .chip.on').map(c=>c.dataset.v), z=zone();
