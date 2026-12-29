@@ -127,7 +127,7 @@ label.f:first-child{margin-top:0}
 .in{width:100%;border:1.5px solid var(--line);background:#fbfdfd;border-radius:14px;padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
 .in:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(158,193,221,.3);background:#fff}
 textarea.in{min-height:96px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2>*{min-width:0}
 .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -304,7 +304,7 @@ details.acc .body p+p{margin-top:8px}
     </svg>
   </a>
   <span class="title" id="title" hidden></span>
-  <a class="call" href="tel:+33615366868"><svg><use href="#i-phone"/></svg>Appeler</a>
+  <a class="call" href="tel:+33954428360"><svg><use href="#i-phone"/></svg>Appeler</a>
 </header>
 
 <!-- ============ ACCUEIL ============ -->
@@ -334,6 +334,7 @@ details.acc .body p+p{margin-top:8px}
       <a class="tile" href="#humidite"><div class="ic"><svg><use href="#i-humid"/></svg></div><b>Humidité, moisissures</b><span>Condensation ou infiltration&nbsp;? Le test express.</span></a>
       <a class="tile" href="#checklist"><span class="tag">Visite</span><div class="ic"><svg><use href="#i-list"/></svg></div><b>Avant de louer ou d'acheter</b><span>Les 15 points à vérifier pendant la visite.</span></a>
       <a class="tile" href="#carnet"><div class="ic"><svg><use href="#i-book"/></svg></div><b>Carnet de mon logement</b><span>Repères, entretien et rappels.</span></a>
+      <a class="tile wide" href="#prevenir"><div class="ic"><svg><use href="#i-send"/></svg></div><div class="txt"><b>Prévenir un voisin ou le syndic</b><span>Le message est déjà écrit, il ne reste qu'à l'envoyer.</span></div><svg class="chev"><use href="#i-chev"/></svg></a>
       <a class="tile wide" href="#vmc"><div class="ic"><svg><use href="#i-fan"/></svg></div><div class="txt"><b>Comment marche votre VMC</b><span>Le parcours de l'air, en schéma animé.</span></div><svg class="chev"><use href="#i-chev"/></svg></a>
     </div>
   </div>
@@ -371,6 +372,7 @@ details.acc .body p+p{margin-top:8px}
   <div class="eyebrow">Urgence</div>
   <h1>Gardez votre calme, on y va dans l'ordre.</h1>
   <p class="lead">Touchez chaque étape une fois faite.</p>
+  <button class="mini" id="urgReset" hidden>Nouvelle fuite&nbsp;: tout décocher</button>
   <ol class="steps" id="urgSteps">
     <li><b>Coupez l'eau</b><p>Fermez le robinet d'arrêt général, souvent près du compteur, sous l'évier ou dans le placard technique. Si la fuite vient d'un appareil, fermez aussi son robinet.</p></li>
     <li><b>Mettez l'électricité en sécurité</b><p>Si l'eau approche des prises, d'un tableau électrique ou d'un luminaire, coupez le disjoncteur concerné. Ne touchez rien de mouillé sous tension.</p></li>
@@ -382,6 +384,7 @@ details.acc .body p+p{margin-top:8px}
   <div class="note warn"><svg><use href="#i-info"/></svg><div>Fuite dans la rue ou avant votre compteur&nbsp;? Appelez directement votre service des eaux, c'est à sa charge.</div></div>
   <div class="stack" style="margin-top:18px">
     <a class="btn deep block" href="#intervention"><svg><use href="#i-send"/></svg>Faire localiser ma fuite</a>
+    <a class="btn primary block" href="#prevenir">Prévenir mon voisin ou le syndic</a>
     <a class="btn outline block" href="#degat">Qui paie les dégâts&nbsp;?</a>
   </div>
 </section>
@@ -405,6 +408,7 @@ details.acc .body p+p{margin-top:8px}
     <label class="f">Prix de l'eau (€/m³)</label>
     <input class="in" id="cPrix" inputmode="decimal" value="4,50">
     <p class="hint">Valeur indicative&nbsp;: votre prix exact figure sur votre facture.</p>
+    <div class="note ok" id="cSaved" hidden><svg><use href="#i-info"/></svg><div><span id="cSavedTxt"></span><br><button class="mini" id="cReset" style="margin-top:8px">Nouveau test</button></div></div>
     <button class="btn primary block" style="margin-top:16px" id="cCalc">Analyser</button>
   </div>
 
@@ -460,6 +464,36 @@ details.acc .body p+p{margin-top:8px}
   </div>
 </section>
 
+<!-- ============ PRÉVENIR ============ -->
+<section class="screen" data-screen="prevenir" data-title="Prévenir un voisin, le syndic">
+  <div class="eyebrow">Message prêt</div>
+  <h1>Prévenez vite, avec les bons mots.</h1>
+  <p class="lead">Choisissez à qui vous écrivez. Vous relisez, puis vous envoyez depuis votre téléphone.</p>
+  <div class="card">
+    <b style="display:block;margin-bottom:10px">J'écris à…</b>
+    <div class="chips" id="pWho">
+      <button class="chip on" data-v="dessus">mon voisin du dessus</button>
+      <button class="chip" data-v="dessous">mon voisin du dessous</button>
+      <button class="chip" data-v="syndic">mon syndic, bailleur ou gardien</button>
+    </div>
+    <label class="f" for="pNom">Votre nom</label><input class="in" id="pNom" data-k="nom" data-l="p" autocomplete="name">
+    <div class="grid2">
+      <div><label class="f" for="pLog">Étage, porte</label><input class="in" id="pLog" data-k="etage" data-l="p" placeholder="ex. 2e, porte 6"></div>
+      <div><label class="f" for="pTel">Téléphone</label><input class="in" id="pTel" type="tel" data-k="tel" data-l="p" autocomplete="tel"></div>
+    </div>
+    <label class="f" for="pMsg">Votre message</label>
+    <textarea class="in" id="pMsg" style="min-height:270px"></textarea>
+    <p class="hint">Vous pouvez tout modifier avant l'envoi.</p>
+    <div class="stack" style="margin-top:16px">
+      <a class="btn block" id="pWa" target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">Envoyer par WhatsApp</a>
+      <a class="btn deep block" id="pSms">Envoyer par SMS</a>
+      <button class="btn outline block" id="pShare" hidden>Autre application (mail…)</button>
+      <button class="btn outline block" id="pCopy"><svg><use href="#i-copy"/></svg>Copier le message</button>
+    </div>
+  </div>
+  <a class="tile wide" href="#degat" style="margin-top:14px"><div class="ic"><svg><use href="#i-building"/></svg></div><div class="txt"><b>Et ensuite&nbsp;?</b><span>Constat, assureur&nbsp;: qui fait quoi.</span></div><svg class="chev"><use href="#i-chev"/></svg></a>
+</section>
+
 <!-- ============ DÉGÂT DES EAUX ============ -->
 <section class="screen" data-screen="degat" data-title="Dégât des eaux">
   <div class="eyebrow">Qui paie&nbsp;?</div>
@@ -480,8 +514,9 @@ details.acc .body p+p{margin-top:8px}
   <div class="section">
     <div class="eyebrow">En immeuble&nbsp;: la convention IRSI</div>
     <div class="card">
-      <p style="color:var(--ink)">Depuis 2018, les assureurs appliquent une règle simple&nbsp;: pour des dégâts jusqu'à <b>5&nbsp;000&nbsp;€ HT par logement</b>, c'est <b>l'assureur de l'occupant du logement abîmé</b> qui gère le dossier, que vous soyez locataire ou propriétaire.</p>
-      <p style="margin-top:10px">C'est aussi lui qui organise la recherche de fuite, y compris chez le voisin si nécessaire. Le bon réflexe&nbsp;: déclarer à votre propre assureur, même si l'eau vient d'ailleurs.</p>
+      <p style="color:var(--ink)">Depuis 2018, les assureurs appliquent une règle simple&nbsp;: pour des dégâts jusqu'à <b>5&nbsp;000&nbsp;€ HT par logement</b>, c'est en principe <b>l'assureur de l'occupant du logement abîmé</b> qui gère le dossier, que vous soyez locataire ou propriétaire.</p>
+      <p style="margin-top:10px">La recherche de fuite, elle, est organisée en principe par <b>l'assureur de l'occupant du logement où l'on cherche</b>, ou par celui de l'immeuble dans les parties communes. Il y a des exceptions (occupant non assuré, logement vide…).</p>
+      <p style="margin-top:10px">Le bon réflexe&nbsp;: déclarer à votre propre assureur, même si l'eau vient d'ailleurs, et lui demander qui lance la recherche.</p>
     </div>
     <details class="acc"><summary>Le constat amiable dégât des eaux</summary><div class="body"><p>Remplissez-le avec le voisin ou le syndic concerné, idéalement le jour même. Un seul constat suffit, chacun garde son exemplaire et l'envoie à son assureur.</p><p>Si l'autre partie refuse de signer, remplissez-le seul et précisez son refus.</p></div></details>
     <details class="acc"><summary>Pourquoi l'origine change tout</summary><div class="body"><p>Tant que la cause n'est pas identifiée, on ne sait pas qui est responsable et la fuite continue. Un rapport de localisation daté et photographié évite les allers-retours entre assureurs, voisins et syndic.</p></div></details>
@@ -665,7 +700,7 @@ details.acc .body p+p{margin-top:8px}
 
   <div class="eyebrow" style="margin-top:6px">Entretien à faire</div>
   <div class="card" id="remList"></div>
-  <p class="hint">Touchez «&nbsp;Fait&nbsp;» quand c'est fait&nbsp;: l'appli calcule la prochaine échéance. Les notifications arriveront avec la version Android.</p>
+  <p class="hint">Touchez «&nbsp;Fait&nbsp;» quand c'est fait&nbsp;: l'appli calcule la prochaine échéance. Les entretiens proches ou en retard s'affichent sur l'accueil.</p>
 
   <div class="section">
     <div class="eyebrow">Où se trouvent…</div>
@@ -698,7 +733,7 @@ details.acc .body p+p{margin-top:8px}
 <section class="screen" data-screen="cas" data-title="Nos cas réels">
   <div class="eyebrow">Sur le terrain</div>
   <h1>Localiser coûte moins cher que casser.</h1>
-  <p class="lead">Deux situations qu'on rencontre toutes les semaines.</p>
+  <p class="lead">Deux exemples de ce que change une localisation précise.</p>
 
   <article class="case">
     <div class="vis"><span class="k">Cas 1 · Salle de bain</span><svg><use href="#i-shower"/></svg></div>
@@ -727,7 +762,7 @@ details.acc .body p+p{margin-top:8px}
   <div class="cta">
     <svg class="arcs" style="color:#9ec1dd"><use href="#i-arcs"/></svg>
     <h2>Une visite plutôt qu'un chantier.</h2>
-    <p>Rapport daté et photographié, reconnu par les assureurs et les experts.</p>
+    <p>Rapport daté et photographié, à transmettre à votre assureur.</p>
     <a class="btn light" href="#intervention">Demander un devis gratuit</a>
   </div>
 </section>
@@ -736,7 +771,7 @@ details.acc .body p+p{margin-top:8px}
 <section class="screen" data-screen="intervention" data-title="Demander une intervention">
   <div class="eyebrow">Devis gratuit</div>
   <h1>Décrivez-nous le problème.</h1>
-  <p class="lead">On vous rappelle rapidement. Intervention en Loiret, Loir-et-Cher et Eure-et-Loir.</p>
+  <p class="lead">Deux minutes suffisent. On intervient dans le Loiret, le Loir-et-Cher et l'Eure-et-Loir.</p>
 
   <form class="card" id="iForm" novalidate>
     <label class="f">Votre problème</label>
@@ -750,23 +785,34 @@ details.acc .body p+p{margin-top:8px}
     </div>
     <label class="f">En quelques mots</label>
     <textarea class="in" id="iDesc" placeholder="Depuis quand, où, ce que vous avez remarqué…"></textarea>
-    <div class="note" style="margin-top:14px"><svg><use href="#i-camera"/></svg><div>Des photos nous aident beaucoup (tache, plafond, compteur). Vous pourrez les ajouter juste après, dans le mail ou la conversation WhatsApp.</div></div>
-    <label class="f">Nom</label><input class="in" data-k="nom" data-l="i" autocomplete="name">
-    <div class="grid2">
-      <div><label class="f">Téléphone</label><input class="in" data-k="tel" data-l="i" type="tel" autocomplete="tel"></div>
-      <div><label class="f">Commune</label><input class="in" data-k="commune" data-l="i" autocomplete="address-level2"></div>
+    <label class="f">Photos (3 maximum)</label>
+    <label class="drop" for="iPhotos"><svg style="width:26px;height:26px;color:var(--blue);flex:none"><use href="#i-camera"/></svg><span class="small muted">Tache, plafond, compteur&nbsp;: ajoutez vos photos ici</span><input type="file" id="iPhotos" accept="image/*" multiple></label>
+    <div class="thumbs" id="iThumbs"></div>
+    <label class="f" for="iNom">Nom</label><input class="in" id="iNom" data-k="nom" data-l="i" autocomplete="name">
+    <label class="f" for="iTel">Téléphone</label><input class="in" id="iTel" data-k="tel" data-l="i" type="tel" autocomplete="tel">
+    <div class="grid2" style="grid-template-columns:1fr 1.5fr">
+      <div><label class="f" for="iCp">Code postal</label><input class="in" id="iCp" data-k="cp" data-l="i" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="45000"></div>
+      <div><label class="f" for="iVille">Commune</label><input class="in" id="iVille" data-k="commune" data-l="i" autocomplete="address-level2"></div>
     </div>
     <label class="f">Vous êtes</label>
     <div class="seg" id="iProfil"><button type="button" data-v="Propriétaire" class="on">Propriétaire</button><button type="button" data-v="Locataire">Locataire</button><button type="button" data-v="Professionnel">Pro</button></div>
-    <div class="stack" style="margin-top:18px">
-      <button class="btn deep block" type="submit" data-via="mail"><svg><use href="#i-send"/></svg>Envoyer par e-mail</button>
-      <button class="btn block" type="submit" data-via="wa" style="background:#1f7a4d;color:#fff"><svg><use href="#i-phone"/></svg>Envoyer par WhatsApp</button>
+    <div class="note ok" id="iZone" hidden><svg><use href="#i-info"/></svg><div>Vous êtes dans notre zone. Devis gratuit sous 24&nbsp;h, prix fixé à l'avance, rapport sous 48&nbsp;h après l'intervention.</div></div>
+    <div id="iHors" hidden>
+      <div class="note warn"><svg><use href="#i-info"/></svg><div><b>Nous n'intervenons pas dans votre département.</b> Voici quoi demander à une entreprise près de chez vous&nbsp;:</div></div>
+      <ul class="check" style="margin-top:12px"><li>une recherche non destructive, sans casser au hasard</li><li>un prix fixé avant l'intervention</li><li>un rapport écrit, daté, avec photos</li><li>avant de signer, demandez à votre assureur s'il prend les frais en charge</li></ul>
+      <a class="btn outline block" style="margin-top:14px" href="#degat">Voir les démarches</a>
     </div>
-    <p class="hint" id="iHint" style="text-align:center">Votre messagerie s'ouvre avec la demande déjà écrite : il ne reste qu'à ajouter vos photos et envoyer.</p>
+    <div class="stack" style="margin-top:18px" id="iSend">
+      <button class="btn deep block" type="submit" data-via="site"><svg><use href="#i-send"/></svg>Envoyer ma demande</button>
+      <button class="btn block" type="submit" data-via="wa" style="background:#1f7a4d;color:#fff">Envoyer par WhatsApp</button>
+      <p class="hint" id="iHint" style="text-align:center">Votre demande et vos photos arrivent directement chez Eauvéa et servent uniquement à vous répondre. Par WhatsApp, ajoutez les photos dans la conversation.</p>
+    </div>
   </form>
 
+  <div class="result" id="iRes"></div>
+
   <div class="card" style="margin-top:14px">
-    <a class="contact-line" href="tel:+33615366868"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><b>06 15 36 68 68</b><span>Emmanuel · devis et rendez-vous</span></div></a>
+    <a class="contact-line" href="tel:+33954428360"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><b>09 54 42 83 60</b><span>Emmanuel · devis et rendez-vous</span></div></a>
     <a class="contact-line" href="tel:+33744724247"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><b>07 44 72 42 47</b><span>Thibaud · questions techniques</span></div></a>
     <a class="contact-line" href="mailto:accueil@eauvea.fr"><div class="ic"><svg><use href="#i-send"/></svg></div><div><b>accueil@eauvea.fr</b><span>Lun-ven, 8h-18h</span></div></a>
   </div>
@@ -790,13 +836,19 @@ const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFrac
 const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 const dfr=v=>{if(!v)return'…';const[y,m,d]=v.split('-');return`${d}/${m}/${y}`};
 
+/* hors de l'adresse officielle, l'appli est un brouillon : aucune demande ne part */
+const BROUILLON=!['manuvb1.github.io','eauvea.fr','www.eauvea.fr'].includes(location.hostname);
+let origine='accueil', prec='accueil';
+
 /* ---------- Router ---------- */
-const TOOLS=['compteur','facture','degat','humidite','vmc','checklist','carnet','cas'];
+const TOOLS=['prevenir','compteur','facture','degat','humidite','vmc','checklist','carnet','cas'];
 function route(){
   let id=(location.hash||'#accueil').slice(1);
   if(id==='outils'){id='accueil';setTimeout(()=>{const t=$('.tiles');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})},60)}
   let s=$(`[data-screen="${id}"]`); if(!s){s=$('[data-screen="accueil"]');id='accueil'}
   $$('.screen').forEach(x=>x.classList.toggle('active',x===s));
+  if(id==='intervention'&&prec!=='intervention'){origine=prec;const d=$('#iDesc');if(note&&!d.value.trim())d.value=note}
+  prec=id;
   const home=id==='accueil';
   $('#back').hidden=home; $('#logo').hidden=!home; $('#title').hidden=home; $('#title').textContent=s.dataset.title||'';
   const tab=TOOLS.includes(id)?'outils':id;
@@ -808,19 +860,34 @@ $('#back').onclick=()=>{ location.hash='accueil'; };
 addEventListener('scroll',()=>$('#top').classList.toggle('scrolled',scrollY>4),{passive:true});
 
 /* ---------- Urgence ---------- */
-$$('#urgSteps li').forEach((li,i)=>{ if(store.get('u'+i)==='1')li.classList.add('done'); li.onclick=()=>{li.classList.toggle('done');store.set('u'+i,li.classList.contains('done')?'1':'0')} });
+const urgLi=$$('#urgSteps li');
+function urgClear(){urgLi.forEach((li,i)=>{li.classList.remove('done');store.set('u'+i,'0')});store.set('u_date','');$('#urgReset').hidden=true}
+/* au-delà de 3 jours sans y toucher, c'est une autre fuite : on repart de zéro */
+if(Date.now()-(+store.get('u_date')||0)>3*864e5)urgClear();
+urgLi.forEach((li,i)=>{ if(store.get('u'+i)==='1')li.classList.add('done'); li.onclick=()=>{li.classList.toggle('done');store.set('u'+i,li.classList.contains('done')?'1':'0');store.set('u_date',String(Date.now()));$('#urgReset').hidden=!urgLi.some(x=>x.classList.contains('done'))} });
+$('#urgReset').hidden=!urgLi.some(x=>x.classList.contains('done'));
+$('#urgReset').onclick=()=>{urgClear();toast('Étapes remises à zéro')};
 
 /* ---------- Compteur ---------- */
+/* le relevé du soir est gardé : on peut fermer l'appli pour la nuit */
+const dayIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function cDays(){const d=store.get('t_date');return d?Math.max(0,Math.round((new Date(dayIso(new Date())+'T12:00')-new Date(d+'T12:00'))/864e5)):0}
+function cShow(){const v=store.get('t_soir');$('#cSaved').hidden=!v;if(v){const n=cDays();$('#cSavedTxt').innerHTML=`<b>Relevé du soir gardé</b> (${n===0?"aujourd'hui":n===1?'hier':'il y a '+n+' jours'}, ${$('#cHs').value.replace(':',' h ')}). Vous pouvez fermer l'appli et revenir au réveil.`+(n>1?' Attention&nbsp;: au-delà d\'une nuit, l\'eau utilisée entre-temps fausse le test.':'')}}
+[['cSoir','t_soir'],['cHs','t_hs'],['cPrix','t_prix']].forEach(([id,k])=>{const el=$('#'+id);if(store.get(k))el.value=store.get(k);el.addEventListener('input',()=>{store.set(k,el.value);if(id==='cSoir')store.set('t_date',el.value?dayIso(new Date()):'');cShow()})});
+$('#cReset').onclick=()=>{['t_soir','t_date','t_hs'].forEach(k=>store.set(k,''));$('#cSoir').value='';$('#cMatin').value='';$('#cHs').value='22:00';$('#cRes').className='result';note='';cShow()};
+let note='';
+cShow();
 $('#cCalc').onclick=()=>{
   const a=num($('#cSoir').value), b=num($('#cMatin').value), prix=num($('#cPrix').value)||4.5, r=$('#cRes');
   const [h1,m1]=($('#cHs').value||'22:00').split(':').map(Number), [h2,m2]=($('#cHm').value||'07:00').split(':').map(Number);
-  let hours=((h2*60+m2)-(h1*60+m1))/60; if(hours<=0)hours+=24;
+  let hours=((h2*60+m2)-(h1*60+m1))/60+24*cDays(); if(hours<=0)hours+=24;
   r.className='result show';
   if(isNaN(a)||isNaN(b)){r.innerHTML='<span class="verdict info">À compléter</span><p>Indiquez les deux relevés du compteur.</p>';return}
   if(b<a){r.className+=' warn';r.innerHTML='<span class="verdict warn">Vérifiez vos relevés</span><p>L\'index du matin est plus petit que celui du soir. Une inversion&nbsp;?</p>';return}
   const L=(b-a)*1000, lph=L/hours, m3an=lph*24*365/1000, cout=m3an*prix;
   if(L<1){r.className+=' ok';r.innerHTML=`<span class="verdict ok">Aucune fuite détectée</span><h3>Votre compteur n'a pas bougé.</h3><p style="margin-top:6px">Sur ${fmt(hours,0)} h, moins d'un litre est passé. Votre installation semble étanche. Refaites le test de temps en temps, surtout si votre facture augmente.</p>`;return}
   const grave=lph>=5;
+  note=`Test du compteur : ${fmt(L,L<10?1:0)} litres perdus en ${fmt(hours,0)} h, soit ${fmt(lph,1)} L/h.`;
   r.className+=' warn';
   r.innerHTML=`<span class="verdict warn">${grave?'Fuite importante probable':'Fuite probable'}</span>
     <div class="big">${fmt(L,L<10?1:0)} <small>litres perdus en ${fmt(hours,0)} h</small></div>
@@ -904,7 +971,7 @@ ${o.nom||'[Signature]'}`}
 /* shared fields (nom, adresse…) synced + remembered */
 $$('[data-k]').forEach(i=>{
   const k=i.dataset.k; if(store.get(k))i.value=store.get(k);
-  i.addEventListener('input',()=>{ store.set(k,i.value); $$(`[data-k="${k}"]`).forEach(o=>{if(o!==i)o.value=i.value}); letterW();letterD(); });
+  i.addEventListener('input',()=>{ store.set(k,i.value); $$(`[data-k="${k}"]`).forEach(o=>{if(o!==i)o.value=i.value}); letterW();letterD();pFill(); });
 });
 letterW();letterD();
 
@@ -914,14 +981,31 @@ $$('[data-copy]').forEach(b=>b.onclick=async()=>{
   catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texte sélectionné, copiez-le')}
 });
 
+/* ---------- Prévenir ---------- */
+const LIEN='https://eauvea.fr/application-fuite-humidite/?utm_source=appli-voisin';
+let pWho='dessus', pEdited=false;
+function pText(){const o=vals('p'),n=o.nom||'[votre nom]',l=o.etage?` (${o.etage})`:'',t=o.tel?`\n\nVous pouvez me joindre au ${o.tel}.`:'';
+  const fin=`${t}\n\nMerci,\n${n}\n\nLes bons gestes et les démarches, étape par étape (appli gratuite Eauvéa) : ${LIEN}`;
+  return {
+  dessus:`Bonjour,\n\nJe suis ${n}${l}, j'habite en dessous de chez vous. De l'eau arrive chez moi et je cherche d'où elle vient.\n\nPouvez-vous regarder chez vous (WC, douche, évier, machine à laver) et couper l'eau si vous voyez une fuite ? Ça peut aussi venir d'une canalisation de l'immeuble.`+fin,
+  dessous:`Bonjour,\n\nJe suis ${n}${l}, j'habite au-dessus de chez vous. J'ai un problème d'eau dans mon logement.\n\nPouvez-vous regarder vos plafonds et vos murs ? Si vous voyez une trace, prenez des photos et prévenez-moi : on remplira le constat ensemble.`+fin,
+  syndic:`Bonjour,\n\nJe suis ${n}${l}. Je vous signale de l'eau dans mon logement, constatée le ${today()}. L'origine n'est pas connue à ce stade.\n\nPouvez-vous me dire qui s'en occupe, et si une recherche de fuite est prévue ? Je peux vous envoyer des photos.`+fin}[pWho]}
+function pLinks(){const m=encodeURIComponent($('#pMsg').value);$('#pWa').href='https://wa.me/?text='+m;$('#pSms').href='sms:?body='+m}
+function pFill(){if(!pEdited){$('#pMsg').value=pText()}pLinks()}
+$$('#pWho .chip').forEach(c=>c.onclick=()=>{$$('#pWho .chip').forEach(x=>x.classList.toggle('on',x===c));pWho=c.dataset.v;pEdited=false;pFill()});
+$('#pMsg').addEventListener('input',()=>{pEdited=true;pLinks()});
+$('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#pMsg').value);toast('Message copié')}catch(e){$('#pMsg').select();toast('Texte sélectionné, copiez-le')}};
+if(navigator.share&&!BROUILLON){$('#pShare').hidden=false;$('#pShare').onclick=()=>navigator.share({text:$('#pMsg').value}).catch(()=>{})}
+pFill();
+
 /* ---------- Dégât des eaux ---------- */
 const DG={
  moi:['Ça vient de chez vous',`<ul class="check"><li>Coupez l'eau et prévenez les voisins qui pourraient être touchés</li><li>Faites un constat amiable avec eux</li><li>Déclarez à votre assureur, souvent sous 5 jours ouvrés</li><li>Faites localiser puis réparer la fuite</li></ul><p style="margin-top:12px">Locataire&nbsp;? Prévenez aussi votre propriétaire ou votre agence.</p>`],
- voisin:['Ça vient d\'un voisin',`<ul class="check"><li>Prévenez-le tout de suite pour qu'il coupe l'eau</li><li>Remplissez ensemble un constat amiable</li><li>Déclarez à <b>votre</b> assureur&nbsp;: avec la convention IRSI, c'est en principe lui qui gère</li><li>Prévenez le syndic ou le bailleur</li></ul>`],
+ voisin:['Ça vient d\'un voisin',`<ul class="check"><li>Prévenez-le tout de suite pour qu'il coupe l'eau</li><li>Remplissez ensemble un constat amiable</li><li>Déclarez à <b>votre</b> assureur&nbsp;: avec la convention IRSI, c'est en principe lui qui gère le dossier</li><li>Prévenez le syndic ou le bailleur</li></ul>`],
  commun:['Ça vient des parties communes',`<ul class="check"><li>Prévenez le syndic (ou le bailleur) et le gardien</li><li>Faites un constat amiable avec le syndic</li><li>Déclarez à votre assureur</li></ul><p style="margin-top:12px">Colonne d'eau, toiture, descente d'eaux pluviales&nbsp;: la réparation relève de la copropriété.</p>`],
- inconnu:['Origine inconnue&nbsp;: le cas le plus courant',`<p>C'est là que tout se bloque&nbsp;: sans origine, pas de responsable, et la fuite continue.</p><ul class="check" style="margin-top:10px"><li>Prévenez voisins, syndic ou bailleur</li><li>Déclarez à votre assureur, même sans connaître la cause</li><li>Faites rechercher l'origine&nbsp;: on la trouve sans casser, avec un rapport qui dit qui est concerné</li></ul>`]
+ inconnu:['Origine inconnue&nbsp;: le cas le plus courant',`<p>C'est là que tout se bloque&nbsp;: sans origine, pas de responsable, et la fuite continue.</p><ul class="check" style="margin-top:10px"><li>Prévenez voisins, syndic ou bailleur</li><li>Déclarez à votre assureur, même sans connaître la cause</li><li>Faites rechercher l'origine&nbsp;: on la trouve sans casser, avec un rapport daté et photographié</li></ul>`]
 };
-bindSeg($('#dSrc'),v=>{const r=$('#dRes');r.className='result show';r.innerHTML=`<span class="verdict info">${DG[v][0]}</span>${DG[v][1]}<a class="btn deep block" style="margin-top:16px" href="#intervention">${v==='inconnu'?'Faire rechercher l\'origine':'Faire intervenir Eauvéa'}</a>`});
+bindSeg($('#dSrc'),v=>{const r=$('#dRes');r.className='result show';r.innerHTML=`<span class="verdict info">${DG[v][0]}</span>${DG[v][1]}<a class="btn primary block" style="margin-top:16px" href="#prevenir">${v==='commun'?'Prévenir le syndic':'Prévenir le voisin ou le syndic'}</a><a class="btn deep block" style="margin-top:16px" href="#intervention">${v==='inconnu'?'Faire rechercher l\'origine':'Faire intervenir Eauvéa'}</a>`});
 // chips use .chip not seg buttons: adapt class toggle
 $$('#dSrc .chip').forEach(c=>c.addEventListener('click',()=>$$('#dSrc .chip').forEach(x=>x.classList.toggle('on',x===c))));
 
@@ -968,37 +1052,39 @@ setStep(0);
 
 /* ---------- Intervention ---------- */
 $$('#iType .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
-let profil='Propriétaire'; bindSeg($('#iProfil'),v=>profil=v);
-let via='mail';
-/* Certaines messageries (Yahoo Mail…) décodent mal les accents d'un lien mailto : on envoie un texte sans accents */
-const ascii=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u00ab\u00bb\u201c\u201d]/g,'"').replace(/\u0153/g,'oe').replace(/\u00e6/g,'ae').replace(/[^\x00-\x7F]/g,'');
-$$('#iForm [data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+let profil='Propriétaire'; bindSeg($('#iProfil'),v=>{profil=v;zone()});
+/* zone : 28, 41, 45. Un pro hors zone peut quand même écrire */
+function zone(){const cp=$('#iCp').value.trim(),ok=/^\d{5}$/.test(cp),dans=ok&&['28','41','45'].includes(cp.slice(0,2)),hors=ok&&!dans&&profil!=='Professionnel';
+  $('#iZone').hidden=!dans;$('#iHors').hidden=!hors;$('#iSend').hidden=hors;return{ok,hors}}
+$('#iCp').addEventListener('input',zone);
+/* photos : réduites sur le téléphone avant l'envoi */
+let photos=[];
+async function reduire(f){try{const im=await createImageBitmap(f),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return b?new File([b],'photo.jpg',{type:'image/jpeg'}):f}catch(e){return f}}
+function thumbs(){const t=$('#iThumbs');t.textContent='';photos.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Retirer la photo '+(i+1));b.style.position='relative';const im=document.createElement('img');im.src=p.url;im.alt='';const x=document.createElement('span');x.textContent='×';x.style.cssText='position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--deep);color:#fff;line-height:21px;font-size:15px';b.append(im,x);b.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);thumbs()};t.append(b)})}
+$('#iPhotos').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(photos.length+fs.length>3)toast('3 photos maximum');for(const f of fs){if(photos.length>=3)break;const p=await reduire(f);if(photos.length<3)photos.push({file:p,url:URL.createObjectURL(p)})}thumbs()};
+const ORI={accueil:'accueil',urgence:'fuite urgente',compteur:'test du compteur',facture:'facture d\'eau',degat:'dégât des eaux',humidite:'test humidité',vmc:'VMC',checklist:'visite logement',carnet:'carnet',cas:'cas réels',prevenir:'prévenir un voisin'};
 $('#iForm').onsubmit=e=>{
   e.preventDefault();
-  if(e.submitter&&e.submitter.dataset.via) via=e.submitter.dataset.via;
-  const o=vals('i'), types=$$('#iType .chip.on').map(c=>c.dataset.v);
-  if(!o.tel&&!o.nom){toast('Indiquez au moins votre nom ou téléphone');return}
-  const body=`Bonjour,
-
-Je souhaite une intervention d'Eauvéa.
-
-Problème : ${types.join(', ')||'non précisé'}
-Description : ${$('#iDesc').value.trim()||'-'}
-
-Nom : ${o.nom||'-'}
-Téléphone : ${o.tel||'-'}
-Commune : ${o.commune||'-'}
-Je suis : ${profil.toLowerCase()}
-
-(Envoyé depuis l'appli Eauvéa)`;
-  const subject='Demande d\'intervention – '+(types[0]||'Eauvéa')+(o.commune?' – '+o.commune:'');
-  const url = via==='wa'
-    ? 'https://wa.me/33615366868?text='+encodeURIComponent(body)
-    : 'mailto:accueil@eauvea.fr?subject='+encodeURIComponent(ascii(subject))+'&body='+encodeURIComponent(ascii(body));
-  try{ window.location.href=url; }catch(err){}
-  $('#iHint').textContent='Rien ne s\'ouvre ? Appelez le 06 15 36 68 68 ou écrivez à accueil@eauvea.fr.';
+  const via=(e.submitter&&e.submitter.dataset.via)||'site', o=vals('i'), types=$$('#iType .chip.on').map(c=>c.dataset.v), z=zone();
+  if(z.hors)return;
+  if(!o.nom||!/^[0-9 +().\-]{8,20}$/.test(o.tel||'')){toast('Indiquez votre nom et votre téléphone');return}
+  if(!z.ok||!o.commune){toast('Indiquez code postal et commune');return}
+  const page='Appli – '+(ORI[origine]||'accueil'), desc=$('#iDesc').value.trim(), besoin=(types.join(', ')||'Demande').slice(0,80), ville=o.cp+' '+o.commune;
+  if(via==='wa'){
+    const body=`Bonjour,\n\nJe souhaite une intervention d'Eauvéa.\n\nProblème : ${besoin}\nDescription : ${desc||'-'}\n\nNom : ${o.nom}\nTéléphone : ${o.tel}\nCommune : ${ville}\nJe suis : ${profil.toLowerCase()}\n\n(${page})`;
+    if(BROUILLON){apercu(body,'WhatsApp');return}
+    location.href='https://wa.me/33615366868?text='+encodeURIComponent(body);return}
+  if(BROUILLON){apercu(`Problème : ${besoin}\nDescription : ${desc||'-'}\nNom : ${o.nom}\nTéléphone : ${o.tel}\nVille : ${ville}\nProfil : ${profil}\nOrigine : ${page}\nPhotos jointes : ${photos.length}`,'mail à accueil@eauvea.fr');return}
+  if(!navigator.onLine){toast('Pas de connexion : appelez le 09 54 42 83 60');return}
+  /* même formulaire que eauvea.fr/contact : mail à accueil@eauvea.fr avec les photos */
+  const f=document.createElement('form');f.method='post';f.action='https://eauvea.fr/contact.php';f.enctype='multipart/form-data';f.acceptCharset='UTF-8';f.style.display='none';
+  const ch={nom:o.nom,telephone:o.tel,ville,profil,besoin,message:desc,page};
+  for(const k in ch){const i=document.createElement(k==='message'?'textarea':'input');i.name=k;i.value=ch[k];f.append(i)}
+  if(photos.length){const d=new DataTransfer();photos.forEach((p,i)=>d.items.add(p.file));const i=document.createElement('input');i.type='file';i.multiple=true;i.name='photos[]';i.files=d.files;f.append(i)}
+  document.body.append(f);f.submit();
 };
-
+function apercu(t,ou){const r=$('#iRes');r.className='result show';r.innerHTML='<span class="verdict info">Brouillon : rien n\'est parti</span><p>Voici ce qu\'Eauvéa recevrait par '+ou+'&nbsp;:</p><div class="letter" style="margin-top:12px"></div>';$('.letter',r).textContent=t;r.scrollIntoView({behavior:'smooth',block:'start'})}
+zone();
 
 /* ---------- Check-list ---------- */
 const CL=[
