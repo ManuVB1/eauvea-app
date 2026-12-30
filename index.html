@@ -269,7 +269,7 @@ details.acc .body p+p{margin-top:8px}
 .eqbar i.ici{background:var(--sky)}.eqbar i.ok{background:var(--ok)}.eqbar i.vu{background:var(--blue)}
 .eq{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
 .eq figure{margin:0;position:relative;background:var(--deep)}
-.eq figure img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover}
+.eq figure img,.eq figure video{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover}
 .eq figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;color:#fff;font-size:13.5px;line-height:1.35;background:linear-gradient(transparent,rgba(12,30,44,.82))}
 .eq .bd{padding:18px}
 .eq .bd>p{margin-top:8px}
@@ -1180,10 +1180,10 @@ const EQ=[
   r:'La porte-fenêtre elle-même.',im2:'fluo',al2:'Sous lampe UV, une coulure fluorescente apparaît à l’intérieur au pied du mur',ca2:'Arrosé dehors, le colorant ressort à l’intérieur',
   h:'On a arrosé la menuiserie côté extérieur avec un colorant fluorescent. Il est ressorti dedans : les joints du vitrage et le côté de la fenêtre laissent passer l’eau.',
   g:'Ouvrir le mur pour chercher un tuyau.'},
- {t:'Le plafond taché sous la douche',lieu:'Salle de bain',ic:'i-shower',
-  s:'Une auréole au plafond, juste sous un bac à douche. Depuis la salle de bain, impossible de dire d’où ça vient.',
-  q:'Qu’est-ce qui fuit ?',c:['La bonde','Le mitigeur','Le carrelage'],b:0,
-  r:'La bonde.',im2:'bonde',al2:'Écran d’une caméra endoscopique : des gouttes vertes tombent de la bonde',ca2:'Vu sous le bac : la goutte colorée tombe de la bonde',
+ {t:'Le plafond taché sous la douche',lieu:'Appartement',im:'plafond',al:'Plafond blanc avec une grande auréole brune et la peinture qui s’écaille',ca:'Le plafond, juste sous la salle de bain du dessus',
+  s:'Une grande tache brune et la peinture qui s’écaille. Au-dessus, il y a une douche. Depuis la salle de bain, impossible de dire d’où ça vient.',
+  q:'Qu’est-ce qui fuit ?',c:['Le carrelage','Le mitigeur','L’évacuation sous le bac'],b:2,
+  r:'L’évacuation sous le bac.',im2:'goutte',vid2:1,al2:'Écran d’une caméra endoscopique : une goutte jaune-vert se forme sous l’évacuation puis tombe',ca2:'Regardez en bas du raccord : la goutte colorée tombe',
   h:'Une petite caméra glissée sous le bac, un peu de colorant dans la douche, et on regarde d’où tombe la goutte.',
   g:'Déposer tout le bac : 2 000 à 5 000 € de travaux, contre moins de 500 € pour localiser.'},
  {t:'La cave mouillée quand il pleut',lieu:'Local commercial',im:'descente',al:'Tuyau de descente d’eaux pluviales qui traverse une cave ancienne',ca:'La cave du local',
@@ -1200,7 +1200,7 @@ const EQ=[
   g:'Un dégât des eaux avec le nouveau locataire. Le contrôle coûte moins de 300 €.'}
 ];
 let eqN=0,eqS=EQ.map(()=>null);
-const pic=(n,a,c)=>`<figure><img src="img/${n}.jpg" alt="${a}" onerror="this.parentNode.remove()"><figcaption>${c}</figcaption></figure>`;
+const pic=(n,a,c,v)=>`<figure>${v?`<video src="img/${n}.mp4" poster="img/${n}.jpg" width="478" height="600" muted loop playsinline preload="auto" aria-label="${a}"></video>`:`<img src="img/${n}.jpg" alt="${a}" onerror="this.parentNode.remove()">`}<figcaption>${c}</figcaption></figure>`;
 const eqTop=el=>setTimeout(()=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-84),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),30);
 function eqBarre(){$('#eqBar').innerHTML=EQ.map((_,i)=>`<i class="${eqS[i]===null?(i===eqN?'ici':''):eqS[i]===EQ[i].b?'ok':'vu'}"></i>`).join('')}
 function eqDraw(scroll){
@@ -1229,10 +1229,11 @@ function eqDraw(scroll){
 function eqRep(scroll){
   const e=EQ[eqN],v=eqS[eqN],last=eqN===EQ.length-1;eqBarre();
   $$('#eq .eqc button').forEach((b,i)=>{b.disabled=true;if(i===e.b){b.className='juste';b.insertAdjacentHTML('beforeend','<em>C’est ça</em>')}else if(i===v){b.className='faux';b.insertAdjacentHTML('beforeend','<em>Votre réponse</em>')}});
-  $('#eqR').innerHTML=`<article class="eq eqr">${pic(e.im2,e.al2,e.ca2)}<div class="bd"><div class="small">${v===e.b?'Bien vu':'Raté, et vous n’êtes pas le seul'}</div><h2>${e.r}</h2>
+  $('#eqR').innerHTML=`<article class="eq eqr">${pic(e.im2,e.al2,e.ca2,e.vid2)}<div class="bd"><div class="small">${v===e.b?'Bien vu':'Raté, et vous n’êtes pas le seul'}</div><h2>${e.r}</h2>
    <dl><div><dt>Comment on l'a trouvé</dt><dd>${e.h}</dd></div><div><dt>Ce que ça a évité</dt><dd>${e.g}</dd></div></dl>
    <button class="btn primary block" id="eqNext" style="margin-top:18px">${last?'Voir mon score':'Enquête suivante'}</button>
    <a class="btn outline block" id="eqMoi" href="#intervention">Ça ressemble à mon problème</a></div></article>`;
+  const vd=$('#eqR video');if(vd){vd.muted=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)vd.controls=true;else vd.play().catch(()=>{vd.controls=true})}
   $('#eqNext').onclick=()=>{eqN++;eqDraw(1)};
   $('#eqMoi').onclick=()=>{const d=$('#iDesc'),m=`Mon problème ressemble à l'enquête « ${e.t.replace(/’/g,"'")} ».\n`;if(!d.value.trim()||d.value.startsWith("Mon problème ressemble"))d.value=m;};
   if(scroll)eqTop($('#eqR'));
